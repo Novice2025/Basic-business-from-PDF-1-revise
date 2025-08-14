@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daby Method</title>
+    <!-- Adicionando a fonte Inter e o Tailwind CSS para um design responsivo e moderno -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Estilos customizados para a experiência Netflix/Burger King */
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #141414; /* Cor de fundo escura, típica da Netflix, aplicada a toda a página */
+        }
+
+        .netflix-background {
+            /* Mantém o layout de centralização, mas a cor já está no body */
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            padding: 2rem 1rem;
+        }
+        
+        .burger-king-palette-title {
+            font-size: 2.5rem; /* Tamanho grande para o título */
+            font-weight: 900; /* Negrito para se destacar */
+            /* Aplicando um gradiente de cores da paleta do Burger King */
+            background: linear-gradient(90deg, #D7281D, #FFDA00, #001C69);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 2px 2px 8px rgba(255, 255, 255, 0.2); /* Sombra para o efeito de destaque */
+        }
+
+        .scottish-blue {
+            color: #005EB8; /* Azul da bandeira da Escócia para o vocabulário */
+        }
+
+        .highlight-text {
+            /* Usando um gradiente sutil para os destaques */
+            background: linear-gradient(45deg, #005EB8, #FFFFFF);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: bold;
+        }
+
+        .section-title {
+            color: #FFDA00; /* Amarelo da Maurícia para títulos de seção */
+            font-weight: 700;
+        }
+        
+        .fade-in {
+            opacity: 0;
+            animation: fadeInAnimation 1s forwards;
+        }
+
+        @keyframes fadeInAnimation {
+            to {
+                opacity: 1;
+            }
+        }
+        
+        /* Efeito de hover nos botões */
+        .btn-hover:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 15px rgba(255, 255, 255, 0.2);
+        }
+
+        .audio-button {
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: #FFDA00;
+            transition: color 0.2s;
+        }
+        .audio-button:hover {
+            color: #FFFFFF;
+        }
+
+        .message-box {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 10px 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+        }
+
+        .message-box.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .message-box.success {
+            background-color: #1a7344;
+            color: white;
+        }
+
+        .message-box.error {
+            background-color: #d32f2f;
+            color: white;
+        }
+    </style>
+</head>
+<body class="text-gray-100">
+
+    <!-- Container principal com o fundo estilo Netflix -->
+    <div class="netflix-background">
+        <!-- Título principal no topo -->
+        <div class="absolute top-4 left-4 sm:top-6 sm:left-6">
+            <h1 class="text-xl sm:text-2xl font-bold text-white">By Daby Method</h1>
+        </div>
+
+        <!-- Seção do título principal -->
+        <header class="text-center mb-8 fade-in" style="animation-delay: 0.5s;">
+            <h1 class="burger-king-palette-title text-4xl sm:text-5xl mt-2">Business English - Para Brasileiros</h1>
+        </header>
+
+        <!-- Container do conteúdo principal com espaçamento e cor de fundo suave -->
+        <main class="w-full max-w-4xl p-6 sm:p-10 bg-gray-800 rounded-xl shadow-lg fade-in" style="animation-delay: 1s;">
+            
+            <!-- Seção de introdução - ajustada conforme seu texto -->
+            <section class="mb-8">
+                <p class="text-gray-300 text-sm sm:text-base leading-relaxed mb-4">
+                    Usando blocos curtos de 3-5 palavras.
+                    Para que profissionais brasileiros consigam construir frases úteis rapidamente, sem travar.
+                    Especialmente em situações reais de negócios.
+                    Como reuniões, apresentações de resultados, discussão de problemas e planejamento futuro.
+                </p>
+                <div class="text-gray-300 text-sm sm:text-base leading-relaxed">
+                    <p class="font-bold text-lg text-white mb-2">Como usar no método:</p>
+                    <p>👉 Uma situação real (ex.: apresentar resultados do trimestre). </p>
+                    <p>👉 Você memoriza e repete blocos-chave. </p>
+                    <p>👉 Em seguida, combina blocos para formar frases completas. </p>
+                    <p>👉 Depois, simula a reunião usando apenas esses blocos. </p>
+                </div>
+            </section>
+
+            <!-- Seção de Prática de Repetição Estruturada -->
+            <section class="mb-8">
+                <h2 class="section-title text-xl mb-4">Prática de repetição estruturada</h2>
+                <div class="space-y-4">
+                    <div class="bg-blue-700 p-4 rounded-lg">
+                        <p class="text-lg font-bold scottish-blue">Etapa 1: </p>
+                        <p class="text-sm text-gray-300">O aluno repete blocos prontos. </p>
+                    </div>
+                    <div class="bg-purple-700 p-4 rounded-lg">
+                        <p class="text-lg font-bold scottish-blue">Etapa 2: </p>
+                        <p class="text-sm text-gray-300">Combina blocos para criar frases. </p>
+                    </div>
+                    <div class="bg-green-700 p-4 rounded-lg">
+                        <p class="text-lg font-bold scottish-blue">Etapa 3: </p>
+                        <p class="text-sm text-gray-300">Aplica em diálogo simulado. </p>
+                    </div>
+                    <div class="bg-indigo-700 p-4 rounded-lg">
+                        <p class="text-sm text-gray-300">
+                           <span class="font-bold text-lg scottish-blue">Etapa 4: </span>
+                           Improvisa com base nos blocos memorizados.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Exemplo de treino rápido -->
+            <section class="mb-8">
+                <h2 class="section-title text-xl mb-4">📌 Exemplo de treino rápido – Apresentar problema e solução</h2>
+                
+                <p class="text-gray-300 text-lg">
+                    Eu sugiro estruturarmos em <span class="highlight-text">4 etapas</span>, cada uma com função clara.
+                </p>
+
+                <p class="text-gray-300 text-sm mt-4 mb-2">
+                    <span class="font-bold text-white">Situação de negócios:</span>
+                    <br>
+                    Durante a reunião, precisamos de um balanço para o próximo ano.
+                </p>
+                
+                <p class="text-gray-300 text-lg italic mt-4">
+                    "Para o próximo ano, nós podemos esperar um ... "
+                </p>
+                <div class="mt-2 text-center">
+                    <p class="text-2xl font-black scottish-blue">significant growth</p>
+                </div>
+            </section>
+
+            <!-- Seção de vocabulário 1 -->
+            <section class="mb-8">
+                <h2 class="section-title text-xl mb-4">Vocabulary 1: Let's look at…</h2>
+                <div class="bg-gray-700 p-4 rounded-lg">
+                    <div class="flex items-center space-x-2">
+                        <p class="text-lg text-white mb-2">Bloco: "Let’s look at…"</p>
+                        <button class="audio-button" onclick="playAudio('Say in a clear and professional tone: Let’s look at…', this)">
+                           <svg id="play-icon-1" class="w-6 h-6" fill="currentColor" viewBox="0 0 20 20">
+                               <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" clip-rule="evenodd" />
+                           </svg>
+                           <svg id="loading-icon-1" class="animate-spin w-6 h-6 text-yellow-400 hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                              <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                              <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                            </svg>
+                        </button>
+                    </div>
+                    <p class="text-lg text-white mb-2">Tradução: <span class="text-yellow-400">Vamos analisar…</span></p>
+                    <p class="text-gray-300 text-sm italic">Como usar:</p>
+                    <ul class="list-disc list-inside text-gray-300 text-sm ml-4 space-y-4">
+                        <li>
+                            <span class="font-bold text-red-400">Etapa 1 (Situação):</span> Em uma reunião, para iniciar a análise de um relatório.
+                        </li>
+                        <li>
+                            <span class="font-bold text-blue-400">Etapa 2 (Bloco):</span> Você repete: "Let’s look at…".
+                        </li>
+                        <li>
+                            <div class="flex items-center space-x-2">
+                                <span class="font-bold text-green-400">Etapa 3 (Combinação):</span> Você combina com outro bloco, formando a frase: "Let’s look at the quarterly report."
+                                <button class="audio-button" onclick="playAudio('Say in a clear and professional tone: Let’s look at the quarterly report.', this)">
+                                    <svg id="play-icon-2" class="w-6 h-6" fill="currentColor" viewBox="0 0 20 20">
+                                       <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" clip-rule="evenodd" />
+                                   </svg>
+                                   <svg id="loading-icon-2" class="animate-spin w-6 h-6 text-yellow-400 hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                                      <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                                      <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                                    </svg>
+                                </button>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="flex items-center space-x-2">
+                                <span class="font-bold text-indigo-400">Etapa 4 (Aplicação):</span> Durante a reunião, você diz: "Let’s look at the monthly results."
+                                <button class="audio-button" onclick="playAudio('Say in a clear and professional tone: Let’s look at the monthly results.', this)">
+                                    <svg id="play-icon-3" class="w-6 h-6" fill="currentColor" viewBox="0 0 20 20">
+                                       <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" clip-rule="evenodd" />
+                                   </svg>
+                                   <svg id="loading-icon-3" class="animate-spin w-6 h-6 text-yellow-400 hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                                      <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                                      <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                                    </svg>
+                                </button>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="flex items-center space-x-2">
+                                <p class="font-bold text-lg text-white">Let’s look at the numbers.</p>
+                                <button class="audio-button" onclick="playAudio('Say in a clear and professional tone: Let’s look at the numbers.', this)">
+                                    <svg id="play-icon-4" class="w-6 h-6" fill="currentColor" viewBox="0 0 20 20">
+                                       <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" clip-rule="evenodd" />
+                                   </svg>
+                                   <svg id="loading-icon-4" class="animate-spin w-6 h-6 text-yellow-400 hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                                      <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                                      <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                                    </svg>
+                                </button>
+                            </div>
+                            <p class="text-gray-300">Tradução: Vamos analisar os números.</p>
+                        </li>
+                        <li>
+                            <div class="flex items-center space-x-2">
+                                <p class="font-bold text-lg text-white">Let’s look at the problem.</p>
+                                <button class="audio-button" onclick="playAudio('Say in a clear and professional tone: Let’s look at the problem.', this)">
+                                    <svg id="play-icon-5" class="w-6 h-6" fill="currentColor" viewBox="0 0 20 20">
+                                       <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" clip-rule="evenodd" />
+                                   </svg>
+                                   <svg id="loading-icon-5" class="animate-spin w-6 h-6 text-yellow-400 hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                              <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                              <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                            </svg>
+                        </button>
+                    </div>
+                    <p class="text-gray-300">Tradução: Vamos analisar o problema.</p>
+                </li>
+                <li>
+                    <div class="flex items-center space-x-2">
+                        <p class="font-bold text-lg text-white">Let’s look at the sales results for this quarter.</p>
+                        <button class="audio-button" onclick="playAudio('Say in a clear and professional tone: Let’s look at the sales results for this quarter.', this)">
+                            <svg id="play-icon-15" class="w-6 h-6" fill="currentColor" viewBox="0 0 20 20">
+                               <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" clip-rule="evenodd" />
+                           </svg>
+                           <svg id="loading-icon-15" class="animate-spin w-6 h-6 text-yellow-400 hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                              <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                              <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                            </svg>
+                        </button>
+                    </div>
+                    <p class="text-gray-300">Tradução: Vamos analisar os resultados de vendas deste trimestre.</p>
+                </li>
+                <!-- Nova caixa de tradução de frase completa -->
+                <li class="mt-4">
+                    <div class="bg-gray-600 p-4 rounded-lg">
+                        <p class="text-sm text-yellow-400 mb-2">Frase Completa (Tradução):</p>
+                        <div class="flex items-center space-x-2">
+                            <p class="font-bold text-lg text-white">Vamos analisar os resultados de vendas deste trimestre.</p>
+                            <button class="audio-button" onclick="playAudio('Say in a clear and professional tone: Vamos analisar os resultados de vendas deste trimestre.', this)">
+                                <svg id="play-icon-16" class="w-6 h-6" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" clip-rule="evenodd" />
+                                </svg>
+                                <svg id="loading-icon-16" class="animate-spin w-6 h-6 text-yellow-400 hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                                    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                                    <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                                </svg>
+                            </button>
+                        </div>
+                        <p class="text-gray-300">English: Let's look at the sales results for this quarter.</p>
+                    </div>
+                </li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- Seção de vocabulário 2 -->
+    <section class="mb-8">
+        <h2 class="section-title text-xl mb-4">Vocabulary 2: I’d like to…</h2>
+        <div class="bg-gray-700 p-4 rounded-lg">
+            <div class="flex items-center space-x-2">
+                <p class="text-lg text-white mb-2">Bloco: "I’d like to…"</p>
+                <button class="audio-button" onclick="playAudio('Say in a clear and professional tone: I’d like to…', this)">
+                   <svg id="play-icon-6" class="w-6 h-6" fill="currentColor" viewBox="0 0 20 20">
+                       <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" clip-rule="evenodd" />
+                   </svg>
+                   <svg id="loading-icon-6" class="animate-spin w-6 h-6 text-yellow-400 hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                      <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                      <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                    </svg>
+                </button>
+            </div>
+            <p class="text-lg text-white mb-2">Tradução: <span class="text-yellow-400">Eu gostaria de…</span></p>
+            <p class="text-gray-300 text-sm italic">Como usar:</p>
+            <ul class="list-disc list-inside text-gray-300 text-sm ml-4 space-y-4">
+                <li>
+                    <span class="font-bold text-red-400">Etapa 1 (Situação):</span> Em uma reunião, para pedir a atenção de um colega.
+                </li>
+                <li>
+                    <span class="font-bold text-blue-400">Etapa 2 (Bloco):</span> Você repete: "I’d like to…".
+                </li>
+                <li>
+                    <div class="flex items-center space-x-2">
+                        <span class="font-bold text-green-400">Etapa 3 (Combinação):</span> Você combina com outro bloco, formando a frase: "I’d like to hear your thoughts."
+                        <button class="audio-button" onclick="playAudio('Say in a clear and professional tone: I’d like to hear your thoughts.', this)">
+                            <svg id="play-icon-7" class="w-6 h-6" fill="currentColor" viewBox="0 0 20 20">
+                               <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" clip-rule="evenodd" />
+                           </svg>
+                           <svg id="loading-icon-7" class="animate-spin w-6 h-6 text-yellow-400 hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                              <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                              <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                            </svg>
+                        </button>
+                    </div>
+                </li>
+                <li>
+                    <div class="flex items-center space-x-2">
+                        <p class="font-bold text-lg text-white">I’d like to talk about the budget.</p>
+                        <button class="audio-button" onclick="playAudio('Say in a clear and professional tone: I’d like to talk about the budget.', this)">
+                            <svg id="play-icon-8" class="w-6 h-6" fill="currentColor" viewBox="0 0 20 20">
+                               <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" clip-rule="evenodd" />
+                           </svg>
+                           <svg id="loading-icon-8" class="animate-spin w-6 h-6 text-yellow-400 hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                              <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                              <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                            </svg>
+                        </button>
+                    </div>
+                    <p class="text-gray-300">Tradução: Eu gostaria de falar sobre o orçamento.</p>
+                </li>
+            </ul>
+        </div>
+    </section>
+    
+    <!-- Seção de vocabulário 3 -->
+    <section class="mb-8">
+        <h2 class="section-title text-xl mb-4">Vocabulary 3: The main problem…</h2>
+        <div class="bg-gray-700 p-4 rounded-lg">
+            <div class="flex items-center space-x-2">
+                <p class="text-lg text-white mb-2">Bloco: "The main problem…"</p>
+                <button class="audio-button" onclick="playAudio('Say in a clear and professional tone: The main problem…', this)">
+                   <svg id="play-icon-9" class="w-6 h-6" fill="currentColor" viewBox="0 0 20 20">
+                       <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" clip-rule="evenodd" />
+                   </svg>
+                   <svg id="loading-icon-9" class="animate-spin w-6 h-6 text-yellow-400 hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                      <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                      <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                    </svg>
+                </button>
+            </div>
+            <p class="text-lg text-white mb-2">Tradução: <span class="text-yellow-400">O principal problema…</span></p>
+            <p class="text-gray-300 text-sm italic">Como usar:</p>
+            <ul class="list-disc list-inside text-gray-300 text-sm ml-4 space-y-4">
+                <li>
+                    <span class="font-bold text-red-400">Etapa 1 (Situação):</span> Em uma reunião, para apresentar um problema.
+                </li>
+                <li>
+                    <span class="font-bold text-blue-400">Etapa 2 (Bloco):</span> Você repete: "The main problem…".
+                </li>
+                <li>
+                    <div class="flex items-center space-x-2">
+                        <span class="font-bold text-green-400">Etapa 3 (Combinação):</span> Você combina com outro bloco, formando a frase: "The main problem is our slow delivery."
+                        <button class="audio-button" onclick="playAudio('Say in a clear and professional tone: The main problem is our slow delivery.', this)">
+                            <svg id="play-icon-10" class="w-6 h-6" fill="currentColor" viewBox="0 0 20 20">
+                               <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" clip-rule="evenodd" />
+                           </svg>
+                           <svg id="loading-icon-10" class="animate-spin w-6 h-6 text-yellow-400 hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                              <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                              <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                            </svg>
+                        </button>
+                    </div>
+                </li>
+                <li>
+                    <div class="flex items-center space-x-2">
+                        <p class="font-bold text-lg text-white">The main problem is our communication.</p>
+                        <button class="audio-button" onclick="playAudio('Say in a clear and professional tone: The main problem is our communication.', this)">
+                            <svg id="play-icon-11" class="w-6 h-6" fill="currentColor" viewBox="0 0 20 20">
+                               <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" clip-rule="evenodd" />
+                           </svg>
+                           <svg id="loading-icon-11" class="animate-spin w-6 h-6 text-yellow-400 hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                              <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                              <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                            </svg>
+                        </button>
+                    </div>
+                    <p class="text-gray-300">Tradução: O principal problema é a nossa comunicação.</p>
+                </li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- Seção de vocabulário 4 -->
+    <section class="mb-8">
+        <h2 class="section-title text-xl mb-4">Vocabulary 4: In my opinion…</h2>
+        <div class="bg-gray-700 p-4 rounded-lg">
+            <div class="flex items-center space-x-2">
+                <p class="text-lg text-white mb-2">Bloco: "In my opinion…"</p>
+                <button class="audio-button" onclick="playAudio('Say in a clear and professional tone: In my opinion…', this)">
+                   <svg id="play-icon-12" class="w-6 h-6" fill="currentColor" viewBox="0 0 20 20">
+                       <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" clip-rule="evenodd" />
+                   </svg>
+                   <svg id="loading-icon-12" class="animate-spin w-6 h-6 text-yellow-400 hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                      <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                      <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                    </svg>
+                </button>
+            </div>
+            <p class="text-lg text-white mb-2">Tradução: <span class="text-yellow-400">Na minha opinião…</span></p>
+            <p class="text-gray-300 text-sm italic">Como usar:</p>
+            <ul class="list-disc list-inside text-gray-300 text-sm ml-4 space-y-4">
+                <li>
+                    <span class="font-bold text-red-400">Etapa 1 (Situação):</span> Para expressar seu ponto de vista de forma profissional.
+                </li>
+                <li>
+                    <span class="font-bold text-blue-400">Etapa 2 (Bloco):</span> Você repete: "In my opinion…".
+                </li>
+                <li>
+                    <div class="flex items-center space-x-2">
+                        <span class="font-bold text-green-400">Etapa 3 (Combinação):</span> Você combina com outro bloco, formando a frase: "In my opinion, we should wait."
+                        <button class="audio-button" onclick="playAudio('Say in a clear and professional tone: In my opinion, we should wait.', this)">
+                            <svg id="play-icon-13" class="w-6 h-6" fill="currentColor" viewBox="0 0 20 20">
+                               <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" clip-rule="evenodd" />
+                           </svg>
+                           <svg id="loading-icon-13" class="animate-spin w-6 h-6 text-yellow-400 hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                              <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                              <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                            </svg>
+                        </button>
+                    </div>
+                </li>
+                <li>
+                    <div class="flex items-center space-x-2">
+                        <p class="font-bold text-lg text-white">In my opinion, the new strategy is better.</p>
+                        <button class="audio-button" onclick="playAudio('Say in a clear and professional tone: In my opinion, the new strategy is better.', this)">
+                            <svg id="play-icon-14" class="w-6 h-6" fill="currentColor" viewBox="0 0 20 20">
+                               <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" clip-rule="evenodd" />
+                           </svg>
+                           <svg id="loading-icon-14" class="animate-spin w-6 h-6 text-yellow-400 hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                              <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                              <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                            </svg>
+                        </button>
+                    </div>
+                    <p class="text-gray-300">Tradução: Na minha opinião, a nova estratégia é melhor.</p>
+                </li>
+            </ul>
+        </div>
+    </section>
+
+    </main>
+
+    <!-- Modal para mensagens -->
+    <div id="message-box" class="message-box"></div>
+    
+    <script>
+        // Helper function to show a message box
+        function showMessage(message, type = 'success') {
+            const messageBox = document.getElementById('message-box');
+            messageBox.textContent = message;
+            messageBox.className = `message-box show ${type}`;
+            setTimeout(() => {
+                messageBox.classList.remove('show');
+            }, 3000);
+        }
+
+        // Helper function to convert base64 to ArrayBuffer
+        function base64ToArrayBuffer(base64) {
+            const binaryString = window.atob(base64);
+            const len = binaryString.length;
+            const bytes = new Uint8Array(len);
+            for (let i = 0; i < len; i++) {
+                bytes[i] = binaryString.charCodeAt(i);
+            }
+            return bytes.buffer;
+        }
+
+        // Helper function to convert PCM data to a WAV file Blob
+        function pcmToWav(pcm16, sampleRate) {
+            const dataLength = pcm16.length * 2; // 16-bit
+            const buffer = new ArrayBuffer(44 + dataLength);
+            const view = new DataView(buffer);
+
+            // RIFF chunk descriptor
+            writeString(view, 0, 'RIFF');
+            view.setUint32(4, 36 + dataLength, true);
+            writeString(view, 8, 'WAVE');
+
+            // fmt chunk
+            writeString(view, 12, 'fmt ');
+            view.setUint32(16, 16, true);
+            view.setUint16(20, 1, true); // pcm format
+            view.setUint16(22, 1, true); // mono
+            view.setUint32(24, sampleRate, true);
+            view.setUint32(28, sampleRate * 2, true); // byte rate
+            view.setUint16(32, 2, true); // block align
+            view.setUint16(34, 16, true); // bits per sample
+
+            // data chunk
+            writeString(view, 36, 'data');
+            view.setUint32(40, dataLength, true);
+            
+            // write the PCM data
+            let offset = 44;
+            for (let i = 0; i < pcm16.length; i++) {
+                view.setInt16(offset, pcm16[i], true);
+                offset += 2;
+            }
+
+            return new Blob([view], { type: 'audio/wav' });
+
+            function writeString(view, offset, string) {
+                for (let i = 0; i < string.length; i++) {
+                    view.setUint8(offset + i, string.charCodeAt(i));
+                }
+            }
+        }
+        
+        /**
+         * Plays audio from a given text using the Gemini TTS API.
+         * This function handles API requests, audio conversion, and button state.
+         * @param {string} text The text to be converted to speech.
+         * @param {HTMLElement} button The button element that was clicked.
+         */
+        async function playAudio(text, button) {
+            const playIcon = button.querySelector('svg:not(.animate-spin)');
+            const loadingIcon = button.querySelector('svg.animate-spin');
+
+            if (playIcon) playIcon.classList.add('hidden');
+            if (loadingIcon) loadingIcon.classList.remove('hidden');
+            
+            // Exponential backoff for retries
+            let retries = 0;
+            const maxRetries = 5;
+            let audioPlayed = false;
+
+            while (retries < maxRetries && !audioPlayed) {
+                try {
+                    const payload = {
+                        contents: [{
+                            parts: [{ text: text }]
+                        }],
+                        generationConfig: {
+                            responseModalities: ["AUDIO"],
+                            speechConfig: {
+                                voiceConfig: {
+                                    prebuiltVoiceConfig: { voiceName: "Kore" }
+                                }
+                            }
+                        },
+                        model: "gemini-2.5-flash-preview-tts"
+                    };
+                    const apiKey = "";
+                    const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-tts:generateContent?key=${apiKey}`;
+
+                    const response = await fetch(apiUrl, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+                    
+                    if (!response.ok) {
+                         throw new Error(`API call failed with status: ${response.status}`);
+                    }
+
+                    const result = await response.json();
+                    const part = result?.candidates?.[0]?.content?.parts?.[0];
+                    const audioData = part?.inlineData?.data;
+                    const mimeType = part?.inlineData?.mimeType;
+
+                    if (audioData && mimeType && mimeType.startsWith("audio/")) {
+                        const sampleRate = parseInt(mimeType.match(/rate=(\d+)/)[1], 10);
+                        const pcmData = base64ToArrayBuffer(audioData);
+                        const pcm16 = new Int16Array(pcmData);
+                        const wavBlob = pcmToWav(pcm16, sampleRate);
+                        const audioUrl = URL.createObjectURL(wavBlob);
+                        
+                        const audio = new Audio(audioUrl);
+                        audio.play();
+                        audio.addEventListener('ended', () => {
+                            URL.revokeObjectURL(audioUrl); // Clean up the object URL
+                        });
+                        audioPlayed = true; // Mark as successful
+                    } else {
+                        console.error('API response is missing audio data.');
+                        throw new Error('API response is missing audio data.');
+                    }
+                } catch (error) {
+                    console.error('Error playing audio:', error);
+                    retries++;
+                    if (retries < maxRetries) {
+                        const delay = Math.pow(2, retries) * 1000;
+                        await new Promise(res => setTimeout(res, delay));
+                    } else {
+                        showMessage('Failed to play audio after several retries.', 'error');
+                    }
+                }
+            }
+
+            if (loadingIcon) loadingIcon.classList.add('hidden');
+            if (playIcon) playIcon.classList.remove('hidden');
+        }
+    </script>
+</body>
+</html>
